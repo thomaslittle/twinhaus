@@ -56,7 +56,7 @@ env_logger = "0.11"
 gpui-ce-motion = { version = "0.4", default-features = false }
 # Floor plan readers (SVG/Sweet Home 3D XML, zipped IFC and SH3D).
 roxmltree = "0.21"
-miniz_oxide = "0.8"
+miniz_oxide = "0.9"
 
 [build-dependencies]
 winresource = "0.1"
