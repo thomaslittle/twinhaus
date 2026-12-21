@@ -8694,7 +8694,7 @@ dependencies = [
  "intel_tex_2",
  "log",
  "mdns-sd",
- "miniz_oxide 0.8.9",
+ "miniz_oxide 0.9.1",
  "originlm",
  "pollster 1.0.1",
  "rand 0.10.3",
