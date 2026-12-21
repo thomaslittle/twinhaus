@@ -1,0 +1,18 @@
+# cargo-nextest profiles for Twinhaus.
+#
+# The unit and in-process view suites are fast. A test that runs longer than
+# the slow timeout is usually a hung wait for a timer or an event loop, so
+# fail it with a useful name instead of letting CI sit for minutes.
+
+[profile.default]
+slow-timeout = { period = "60s", terminate-after = 2 }
+leak-timeout = "1s"
+fail-fast = true
+
+# Pull requests: keep going so one flaky test does not hide the rest of the
+# matrix, and give genuinely slow machines a little more room.
+[profile.ci]
+inherits = "default"
+slow-timeout = { period = "90s", terminate-after = 2 }
+retries = 1
+fail-fast = false

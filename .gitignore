@@ -1,0 +1,31 @@
+# Build output
+/target
+/target-*
+
+# Local, machine-specific Cargo settings (for example a rustc wrapper)
+/.cargo/config.toml
+
+# Logs and scratch captures
+*.log
+*.err
+/shot*.png
+/twinhaus.png
+e2e.json
+
+# Blender autosaves
+*.blend1
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+/dist
+
+# Blender reference renders (regenerate with assets/blender/build_scene.py)
+/assets/reference/

@@ -1,0 +1,106 @@
+[package]
+name = "twinhaus"
+version = "0.1.0"
+edition = "2021"
+description = "A 3D model of your home that you can rearrange by hand or by asking"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/thomaslittle/twinhaus"
+readme = "README.md"
+keywords = ["digital-twin", "smart-home", "philips-hue", "mcp", "gpui"]
+categories = ["gui", "rendering"]
+publish = false
+build = "build.rs"
+autoexamples = false
+
+[[example]]
+name = "voice_probe"
+path = "examples/voice_probe.rs"
+
+[[example]]
+name = "gpu_probe"
+path = "examples/gpu_probe.rs"
+
+[dependencies]
+gpui-kit = { version = "=0.9.0", features = ["gpui-fast"] }
+gpui = { package = "gpui-fast", version = "0.1.13" }
+gpui_platform = { package = "gpui-fast-platform", version = "0.1.13" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "3", features = ["json"] }
+cpal = "0.16"
+sherpa-onnx = { version = "2.0.1", default-features = false, features = ["shared"] }
+tungstenite = { version = "0.26", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+rayon = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp", "gif", "hdr"] }
+
+# GPU viewport.  wgpu is pinned to the exact version gpui-fast 0.1.13's
+# DirectComposition path was built against (30.0.1); the Windows compositor
+# surface is created from GPUI's own IDCompositionVisual.
+wgpu = "=30.0.1"
+bytemuck = { version = "1", features = ["derive"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+pollster = "1.0"
+gltf = { version = "1.4", default-features = false, features = ["import", "utils", "extras", "names", "extensions", "KHR_materials_emissive_strength", "KHR_texture_transform"] }
+anyhow = "1"
+log = "0.4"
+intel_tex_2 = "0.5"
+futures = "0.3"
+mdns-sd = "0.21"
+tiny_http = "0.12"
+originlm = "=0.1.0-alpha.26"
+rand = "0.10"
+base64 = "0.23"
+env_logger = "0.11"
+# Interruptible springs and presence (portable core only; we render with gpui-fast).
+gpui-ce-motion = { version = "0.4", default-features = false }
+# Floor plan readers (SVG/Sweet Home 3D XML, zipped IFC and SH3D).
+roxmltree = "0.21"
+miniz_oxide = "0.8"
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+gpui-kit = { version = "=0.9.0", features = ["gpui-fast", "test-support"] }
+# TestAppContext, VisualTestContext and #[gpui::test]. The feature only applies
+# while tests are compiled; the release binary keeps the normal build.
+gpui = { package = "gpui-fast", version = "0.1.13", features = ["test-support"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+raw-window-handle = "0.6"
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Dwm",
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Devices_Display",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_WinRT",
+    "Foundation",
+    "Data_Pdf",
+    "Storage",
+    "Storage_Streams",
+    "Graphics_Imaging",
+    "std",
+] }
+
+# The renderer is ours; keep it optimized even in debug builds so `cargo run`
+# orbits smoothly. Dependencies stay at the debug profile (fast to compile).
+[profile.dev.package.twinhaus]
+opt-level = 3
+
+[features]
+# In-process pointer/key replay in a native window; never injects OS input.
+kit-replay = ["gpui-kit/test-support"]

@@ -1,0 +1,61 @@
+[
+  {"name": "Living room", "at": [0, 0], "ops": [
+    {"room": {"size": [20, 15, 9], "walls": "plaster", "floor": "oak"}},
+    {"add": {"kind": "window", "id": "window", "wall": "back", "at": [5, 5.0], "size": [5.5, 5, 0.3]}},
+    {"add": {"kind": "window", "id": "window2", "wall": "back", "at": [15, 5.0], "size": [5.5, 5, 0.3]}},
+    {"add": {"kind": "tv.stand", "id": "tv", "at": [10, 1.0], "inches": 65}},
+    {"add": {"kind": "light.strip", "id": "bias", "wall": "back", "at": [10, 5.6], "size": [4.5, 0.15, 0.15]}},
+    {"add": {"kind": "rug", "id": "rug", "at": [10, 8], "size": [11, 0.05, 8], "color": "cream"}},
+    {"add": {"kind": "sofa", "id": "sofa", "at": [10, 12.6], "yaw": 180, "size": [8, 2.8, 3.2], "color": "sage"}},
+    {"add": {"kind": "armchair", "id": "armchair", "at": [3.6, 8.2], "yaw": 80, "color": "tan"}},
+    {"add": {"kind": "armchair", "id": "armchair2", "at": [16.6, 8.2], "yaw": -80, "color": "tan"}},
+    {"add": {"kind": "table.coffee", "id": "coffee", "at": [10, 8.2], "size": [4.4, 1.3, 2.4], "material": "walnut"}},
+    {"add": {"kind": "plant.small", "id": "sprig", "at": [10.8, 8.2], "y": 1.3}},
+    {"add": {"kind": "shelf", "id": "shelf", "at": [0.7, 3.2], "yaw": 90, "size": [4, 6.5, 1.1]}},
+    {"add": {"kind": "lamp.floor", "id": "floor_lamp", "at": [1.6, 11.6]}},
+    {"add": {"kind": "plant", "id": "plant", "at": [18.4, 2.0], "size": [2, 4.4, 2]}}
+  ]},
+  {"name": "Kitchen", "at": [20, 0], "ops": [
+    {"room": {"size": [15, 15, 9], "walls": "#c9d2c4", "floor": "oak"}},
+    {"add": {"kind": "counter", "id": "counter", "at": [5.5, 1.05], "size": [10, 3, 2], "material": "marble"}},
+    {"add": {"kind": "fridge", "id": "fridge", "at": [12.6, 1.4]}},
+    {"add": {"kind": "window", "id": "window", "wall": "back", "at": [5.5, 5.6], "size": [5, 3.4, 0.3]}},
+    {"add": {"kind": "counter", "id": "island", "at": [7, 6.0], "size": [6.5, 3, 2.8], "material": "walnut"}},
+    {"add": {"kind": "lamp.table", "id": "counter_lamp", "at": [9.6, 0.9], "y": 3}},
+    {"add": {"kind": "table", "id": "table", "at": [7.5, 11.2], "size": [5.6, 2.5, 3], "material": "oak"}},
+    {"add": {"kind": "chair", "id": "chair1", "at": [6, 9.4]}},
+    {"add": {"kind": "chair", "id": "chair2", "at": [9, 9.4]}},
+    {"add": {"kind": "chair", "id": "chair3", "at": [6, 13.1], "yaw": 180}},
+    {"add": {"kind": "chair", "id": "chair4", "at": [9, 13.1], "yaw": 180}},
+    {"add": {"kind": "plant.small", "id": "herbs", "at": [1.6, 1.0], "y": 3}},
+    {"add": {"kind": "plant.small", "id": "table_plant", "at": [7.5, 11.2], "y": 2.5}}
+  ]},
+  {"name": "Bedroom", "at": [0, 15], "ops": [
+    {"room": {"size": [16, 13, 9], "walls": "plaster", "floor": "oak"}},
+    {"add": {"kind": "window", "id": "window", "wall": "left", "at": [6.5, 5.0], "size": [5, 5, 0.3]}},
+    {"add": {"kind": "rug", "id": "rug", "at": [8, 6.4], "size": [10, 0.05, 7], "color": "beige"}},
+    {"add": {"kind": "bed.king", "id": "bed", "at": [8, 3.7], "color": "#6d7f86"}},
+    {"add": {"kind": "nightstand", "id": "ns_left", "at": [3.6, 1.0]}},
+    {"add": {"kind": "nightstand", "id": "ns_right", "at": [12.4, 1.0]}},
+    {"add": {"kind": "lamp.table", "id": "lamp_left", "at": [3.6, 1.0], "y": 2}},
+    {"add": {"kind": "lamp.table", "id": "lamp_right", "at": [12.4, 1.0], "y": 2}},
+    {"add": {"kind": "dresser", "id": "dresser", "at": [1.1, 11.2], "yaw": 90}},
+    {"add": {"kind": "plant", "id": "plant", "at": [14.6, 11.4]}}
+  ]},
+  {"name": "Library", "at": [16, 15], "ops": [
+    {"room": {"size": [19, 13, 9], "walls": "#4f6a5b", "floor": "oak"}},
+    {"add": {"kind": "shelf", "id": "shelf1", "at": [2.6, 0.7], "size": [4, 7, 1.1]}},
+    {"add": {"kind": "shelf", "id": "shelf2", "at": [6.8, 0.7], "size": [4, 7, 1.1]}},
+    {"add": {"kind": "shelf", "id": "shelf3", "at": [11, 0.7], "size": [4, 7, 1.1]}},
+    {"add": {"kind": "door", "id": "door", "wall": "back", "at": [16, 3.4]}},
+    {"add": {"kind": "rug", "id": "rug", "at": [6.6, 6.8], "size": [8, 0.05, 6], "color": "#8a4a2e"}},
+    {"add": {"kind": "armchair", "id": "armchair", "at": [4.4, 6.4], "yaw": 60, "color": "#c08a4a"}},
+    {"add": {"kind": "armchair", "id": "armchair2", "at": [9.2, 6.4], "yaw": -60, "color": "#c08a4a"}},
+    {"add": {"kind": "table.side", "id": "side", "at": [6.8, 5.4], "material": "walnut"}},
+    {"add": {"kind": "lamp.table", "id": "lamp", "at": [6.8, 5.4], "y": 2}},
+    {"add": {"kind": "desk", "id": "desk", "at": [17.4, 8.8], "yaw": -90, "size": [5.5, 2.5, 2.6], "material": "walnut"}},
+    {"add": {"kind": "chair.office", "id": "chair", "at": [15.0, 8.8], "yaw": 90}},
+    {"add": {"kind": "laptop", "id": "laptop", "at": [17.2, 8.8], "yaw": -90, "y": 2.5}},
+    {"add": {"kind": "plant", "id": "plant", "at": [1.6, 11.2], "size": [1.8, 3.8, 1.8]}}
+  ]}
+]

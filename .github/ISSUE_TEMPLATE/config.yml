@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or show and tell
+    url: https://github.com/thomaslittle/twinhaus/discussions
+    about: Ask how something works or share a house you built.
+  - name: Security vulnerability
+    url: https://github.com/thomaslittle/twinhaus/security/advisories/new
+    about: Report security problems privately.

@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest something Twinhaus should do.
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are very welcome. The more concrete the problem, the easier it is to build the right thing.
+        Open-ended ideas can also start in [Discussions](https://github.com/thomaslittle/twinhaus/discussions/categories/ideas).
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+      placeholder: My house has an L-shaped kitchen and imports turn it into a rectangle.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What you'd like
+      description: Describe how it could work. Mockups, sketches and examples from other apps help.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      options:
+        - A new prefab kind (furniture, fixtures, devices)
+        - A new agent op or tool
+        - A floor plan format
+        - A device integration
+        - Studio or chat experience
+        - Editing and the 3D view
+        - Rendering and visuals
+        - Docs or developer experience
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself

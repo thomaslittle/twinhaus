@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUST_BACKTRACE: short
+
+jobs:
+  fmt:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  # Windows is the shipping target. The name is kept stable for branch
+  # protection; nextest replaces `cargo test` so the slow-timeout config in
+  # .config/nextest.toml applies here too.
+  check:
+    name: Clippy and tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@nextest
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Unit and view tests
+        run: cargo nextest run --locked --profile ci
+      - name: Release build
+        run: cargo build --release --locked
+      - name: Package
+        shell: pwsh
+        run: ./tools/package.ps1 -Version ${{ github.sha }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: twinhaus-windows-x64
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  # The same logic and in-process view tests on the other desktop backend.
+  # TestAppContext does not open a real window, so no X server or GPU is
+  # needed once the GPUI Linux dependencies are installed.
+  test-linux:
+    name: Tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: GPUI Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libfontconfig1-dev libfreetype6-dev libwayland-dev libx11-dev \
+            libx11-xcb-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev \
+            libxcb-glx0-dev libxcb-icccm4-dev libxcb-image0-dev libxcb-keysyms1-dev \
+            libxcb-randr0-dev libxcb-render0-dev libxcb-render-util0-dev \
+            libxcb-shape0-dev libxcb-shm0-dev libxcb-sync-dev libxcb-util-dev \
+            libxcb-xfixes0-dev libxcb-xinerama0-dev libxcb-xkb-dev libxkbcommon-dev \
+            libxkbcommon-x11-dev libasound2-dev pkg-config
+      - uses: taiki-e/install-action@nextest
+      # Clippy runs on Windows only: the Linux build leaves the DirectComposition
+      # GPU path compiled but unreachable, which produces dead-code warnings.
+      - name: Unit and view tests
+        run: cargo nextest run --locked --profile ci

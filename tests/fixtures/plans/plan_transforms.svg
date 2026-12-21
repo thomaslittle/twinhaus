@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="12000mm" height="9000mm" viewBox="0 0 1200 900">
+  <title>Flat, exported from a web floor planner</title>
+  <defs>
+    <symbol id="door-symbol">
+      <path d="M0 0 L0 -90 M90 0 A90 90 0 0 0 0 -90" fill="none" stroke="#333" stroke-width="2"/>
+    </symbol>
+  </defs>
+  <rect id="background" x="0" y="0" width="1200" height="900" fill="#fff"/>
+  <g transform="translate(100,100)">
+    <g id="walls" style="stroke:#000;stroke-width:20;fill:none">
+      <path d="M0,0 H1000 V700 H0 Z"/>
+      <line x1="600" y1="0" x2="600" y2="700" stroke-width="10"/>
+      <line x1="600" y1="400" x2="1000" y2="400" style="stroke-width:10"/>
+      <g transform="rotate(-90 300 300)">
+        <line x1="300" y1="0" x2="300" y2="600" stroke-width="10"/>
+      </g>
+    </g>
+    <g id="doors">
+      <use xlink:href="#door-symbol" transform="translate(600,500) rotate(90)"/>
+      <use href="#door-symbol" transform="translate(200,300)"/>
+      <use href="#door-symbol" x="100" y="700"/>
+      <use href="#door-symbol" transform="translate(700,400)"/>
+    </g>
+    <g id="windows" stroke="#06c" stroke-width="6">
+      <line x1="200" y1="0" x2="320" y2="0"/>
+      <line x1="1000" y1="100" x2="1000" y2="250"/>
+    </g>
+    <g id="room-labels" font-size="24" text-anchor="middle">
+      <text x="300" y="520">Living Room</text>
+      <text><tspan x="300" y="140">KITCHEN</tspan><tspan x="300" dy="30">6.0 x 3.0 m</tspan></text>
+      <text x="800" y="200">MASTER BR</text>
+      <text x="800" y="560" transform="rotate(0)">BATH</text>
+    </g>
+    <g id="dimensions"><line x1="0" y1="-40" x2="1000" y2="-40" stroke="#999"/><text x="500" y="-50">10000</text></g>
+  </g>
+</svg>

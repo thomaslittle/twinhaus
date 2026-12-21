@@ -1,0 +1,75 @@
+name: Bug report
+description: Something doesn't work the way it should.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please search [existing issues](https://github.com/thomaslittle/twinhaus/issues) first.
+        Security problems go through [a private advisory](https://github.com/thomaslittle/twinhaus/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected to see instead.
+      placeholder: I asked the agent to add a loft and the room went empty.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the sample tiny house
+        2. Ask "add a loft above the bed"
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - AI studio and chat
+        - Agent tools / MCP
+        - 3D view and rendering
+        - Editing (drag, menu, delete, undo)
+        - Floor plan import
+        - Rooms, house view, history
+        - Hue lights
+        - Monitors and screen mirroring
+        - TV
+        - Onboarding
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Twinhaus version or commit
+      placeholder: 0.1.0, or the output of `git rev-parse --short HEAD`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and GPU
+      placeholder: Windows 11 24H2, NVIDIA RTX 4070, driver 566.36
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent (if relevant)
+      placeholder: Claude Code · Sonnet 5.5, or Codex · GPT-6.1
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Run with `$env:RUST_LOG="twinhaus=debug"` and paste the relevant lines. Remove anything private (IP addresses, device names).
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings
+      description: Drag images here. Please make sure they don't show private screen content.

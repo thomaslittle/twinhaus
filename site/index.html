@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#110e0c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinhaus: your place, in miniature</title>
+<meta name="description" content="A 3D model of your home, so you can try the sofa on the other wall before you lift it. Free and open source, for Windows.">
+<meta property="og:title" content="Twinhaus: your place, in miniature">
+<meta property="og:description" content="A 3D model of your home, so you can try the sofa on the other wall before you lift it.">
+<meta property="og:image" content="https://thomaslittle.github.io/twinhaus/media/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="media/twinhaus-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<style>
+@font-face { font-family: Plex; src: url(media/IBMPlexSans-Medium.ttf); font-weight: 500; font-display: swap }
+@font-face { font-family: Geist; src: url(media/Geist-Regular.ttf); font-weight: 400; font-display: swap }
+@font-face { font-family: Geist; src: url(media/Geist-Medium.ttf); font-weight: 500; font-display: swap }
+:root { --night: #110e0c; --line: #2f2722; --text: #f6efe8; --soft: #b8aca1; --lamp: #f5a45f; color-scheme: dark }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { font: 400 1.125rem/1.6 Geist, system-ui, sans-serif; color: var(--text); background: var(--night); -webkit-font-smoothing: antialiased }
+a { color: inherit; text-underline-offset: .22em; text-decoration-color: #7a6a5d }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px }
+img, video { display: block; width: 100%; height: auto }
+.wrap { width: min(90rem, 100% - 3rem); margin-inline: auto }
+h1, h2 { font-family: Plex, system-ui, sans-serif; font-weight: 500; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance }
+h1 { font-size: clamp(2.8rem, 6.4vw, 6.25rem) }
+h2 { font-size: clamp(2rem, 3.6vw, 3.4rem) }
+p { max-width: 36rem; text-wrap: pretty; color: var(--soft) }
+nav { display: flex; align-items: center; gap: 1.9rem; padding: 1.4rem 0; font-size: 1rem }
+nav .mark { margin-right: auto }
+nav img { width: auto; height: 2.75rem }
+nav a:not(.mark) { color: var(--soft); text-decoration: none }
+nav a:not(.mark):hover { color: var(--text) }
+.hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 0; display: grid; gap: 1.75rem 4rem; grid-template-columns: 1.7fr 1fr; align-items: end }
+.hero p { font-size: 1.25rem }
+.go { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; margin-top: 1.5rem }
+.btn { display: inline-block; background: var(--lamp); color: #1d1206; font-weight: 500; padding: .85rem 1.5rem; border-radius: .55rem; text-decoration: none }
+.btn:hover { background: #ffb97d }
+.film { position: relative }
+.film video { -webkit-mask: linear-gradient(transparent, #000 14%, #000 88%, transparent); mask: linear-gradient(transparent, #000 14%, #000 88%, transparent) }
+.film button { position: absolute; right: 1.5rem; bottom: 12%; font: 500 .95rem Geist, sans-serif; color: var(--text); background: rgb(17 14 12 / .8); border: 1px solid var(--line); border-radius: .5rem; padding: .55rem 1rem; cursor: pointer }
+section { padding: clamp(3.5rem, 7vw, 7rem) 0 }
+.lead { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.75rem, 3vw, 2.75rem) }
+.shot { border-radius: .8rem; box-shadow: 0 0 0 1px var(--line) }
+.note { margin-top: .9rem; font-size: .95rem }
+.late { padding-top: 0 }
+.late .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 3rem; margin-top: 1.75rem }
+.beside { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem 3.5rem; align-items: center }
+.beside p { margin-top: 1rem }
+.beside h2 { font-size: clamp(1.8rem, 2.6vw, 2.5rem) }
+.compare { position: relative; overflow: hidden; --at: 50% }
+.compare .night { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)) }
+.compare::after { content: ""; position: absolute; inset: 0 auto 0 var(--at); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
+.compare:has(input:focus-visible) { outline: 3px solid var(--lamp); outline-offset: 4px }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th, td { padding: 1.15rem 2rem 1.15rem 0; border-top: 1px solid var(--line); vertical-align: top }
+th { font-weight: 500; width: 34% }
+td { color: var(--soft) }
+td a { white-space: nowrap }
+.start { text-align: left; border-top: 1px solid var(--line) }
+.start .lead { margin-bottom: 0 }
+footer { font-size: .95rem; padding: 0 0 3rem }
+footer img { width: auto; height: 2.25rem; margin-bottom: .9rem }
+footer p { max-width: 60rem }
+@media (max-width: 56rem) {
+  .hero, .lead, .beside { grid-template-columns: 1fr }
+  nav a.opt { display: none }
+  th, td { display: block; width: auto; padding-right: 0 }
+  td { border: 0; padding-top: 0 }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="mark" href="#top"><img src="media/twinhaus-lockup-dark.svg" alt="Twinhaus"></a>
+      <a class="opt" href="#demo">Demo home</a>
+      <a class="opt" href="#status">What's finished</a>
+      <a href="https://github.com/thomaslittle/twinhaus">GitHub</a>
+    </nav>
+    <div class="hero" id="top">
+      <h1>Your place, in miniature</h1>
+      <div>
+        <p>A 3D model of your home, so you can try the sofa on the other wall before you lift it. Free and open source, for Windows.</p>
+        <div class="go">
+          <a class="btn" href="https://github.com/thomaslittle/twinhaus/releases">Download for Windows</a>
+          <a href="https://github.com/thomaslittle/twinhaus">View the source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="film">
+    <video id="film" src="media/twinhaus-1080p.mp4" poster="media/house.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="A tour of the demo home, rendered by the app"></video>
+    <button id="play" type="button">Play</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="lead">
+        <h2>Move the bed without moving the bed</h2>
+        <p>Ask Claude Code or Codex to rearrange the room, or drag things about yourself. If it was better before, undo it.</p>
+      </div>
+      <img class="shot" src="media/app-studio.jpg" width="1920" height="1080" alt="The app: a chat on the right, and the room it just gave a pitched roof on the left" loading="lazy">
+      <p class="note">A scripted turn from the test suite, not a live AI reply. The edits to the room are real.</p>
+    </div>
+  </section>
+
+  <section class="late">
+    <div class="compare" id="compare">
+        <img src="media/studio-day.jpg" width="1920" height="1080" alt="The garden studio by day" loading="lazy">
+        <img class="night" src="media/studio-night.jpg" width="1920" height="1080" alt="The garden studio at night, lit by its lamps" loading="lazy">
+        <input type="range" min="0" max="100" value="50" aria-label="Share of the picture shown by day">
+      </div>
+    <div class="wrap"><h2>See it at 9 pm</h2><p>The sun follows your clock. When it goes down, the lamps come on. Drag across the picture to try it.</p></div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="beside">
+        <img class="shot" src="media/app-welcome.jpg" width="1920" height="1080" alt="The first screen, with a Look around button" loading="lazy">
+        <div><h2>Nothing to set up first</h2><p>Press Look around and you're standing over a furnished five-room house. Move something. There's no account to make.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="state" id="status">
+    <div class="wrap">
+      <h2 style="margin-bottom: 2rem">What's finished and what isn't</h2>
+      <table>
+        <tr><th scope="row">The 3D home and building with AI</th><td>Ready, on Windows 10 and 11 with a DirectX 12 graphics card.</td></tr>
+        <tr><th scope="row">Hue lights, monitors, Android TV</th><td>Ready, if you have them.</td></tr>
+        <tr><th scope="row">Home Assistant</th><td>Early. It passes against a simulated Home Assistant. It hasn't been proven on a real one yet. <a href="https://github.com/thomaslittle/twinhaus/blob/main/docs/home-assistant.md">How to connect yours</a></td></tr>
+        <tr><th scope="row">"Hey Twin" voice control</th><td>Early, and hidden until you install its speech models. It still misses its own name when you say it quickly. <a href="https://github.com/thomaslittle/twinhaus/blob/main/docs/hey-twin.md">Results and roadmap</a></td></tr>
+        <tr><th scope="row">Where your home is kept</th><td>On your PC, in a folder you can copy. What you ask an AI goes to that AI's provider. <a href="https://github.com/thomaslittle/twinhaus/blob/main/SECURITY.md">Every connection it makes</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="start">
+    <div class="wrap lead">
+      <h2>Try it on your PC</h2>
+      <div>
+        <p>Download the zip, unzip it anywhere and run twinhaus.exe. It isn't code signed yet, so Windows will probably warn you the first time.</p>
+        <div class="go"><a class="btn" href="https://github.com/thomaslittle/twinhaus/releases">Download for Windows</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/twinhaus-lockup-dark.svg" alt="Twinhaus">
+    <p>MIT or Apache 2.0. Not affiliated with Signify, Home Assistant, Anthropic, OpenAI or Google. The home shown here is invented.</p>
+  </div>
+</footer>
+
+<script>
+const compare = document.getElementById('compare'), slider = compare.querySelector('input')
+slider.addEventListener('input', () => compare.style.setProperty('--at', slider.value + '%'))
+const film = document.getElementById('film'), play = document.getElementById('play')
+const label = () => { play.textContent = film.paused ? 'Play' : 'Pause' }
+film.addEventListener('play', label)
+film.addEventListener('pause', label)
+play.addEventListener('click', () => film.paused ? film.play() : film.pause())
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(label)
+</script>
+</body>
+</html>

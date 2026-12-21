@@ -1,0 +1,45 @@
+name: Desktop smoke
+
+# The full app launch needs a GPU, DirectComposition and an interactive
+# desktop, so it stays out of pull request CI. This workflow is an opt-in
+# nightly smoke: set the repository variable TWINHAUS_SMOKE_RUNNER to a
+# self-hosted Windows runner label (for example "windows-gpu") and it runs
+# there. Without the variable the job is skipped and costs nothing.
+#
+# It launches the built app with TWINHAUS_SELFTEST=1, which drives the UI
+# in process, writes e2e.json and quits. It never sends OS input.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  smoke:
+    name: Real app smoke
+    if: vars.TWINHAUS_SMOKE_RUNNER != ''
+    runs-on: ${{ vars.TWINHAUS_SMOKE_RUNNER }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release --locked
+      - name: End-to-end suite
+        shell: pwsh
+        run: ./tools/e2e.ps1 -Timeout 180 -Report e2e.json
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-report
+          path: e2e.json
+          if-no-files-found: ignore
+          retention-days: 14

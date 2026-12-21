@@ -1,0 +1,28 @@
+name: Site
+
+# Publishes site/ to GitHub Pages. Run it by hand after turning Pages on
+# (Settings, Pages, Source: GitHub Actions).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: ./tools/build-site.ps1
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

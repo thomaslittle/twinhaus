@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="800" height="600">
+  <g inkscape:label="Layer 1" inkscape:groupmode="layer">
+    <polyline points="40,40 568,40 568,280 40,280 40,40" fill="none" stroke="black" stroke-width="3"/>
+    <polyline points="328,40 328,280" fill="none" stroke="black" stroke-width="3"/>
+  </g>
+  <g inkscape:label="Doors" inkscape:groupmode="layer">
+    <path d="M328,120 L400,120" stroke="black" fill="none"/>
+    <path d="M328,192 A72,72 0 0,0 400,120" stroke="black" fill="none"/>
+  </g>
+  <g inkscape:label="Text" inkscape:groupmode="layer" font-size="14">
+    <text x="130" y="150">BEDROOM</text>
+    <text x="120" y="175">12'-0" x 10'-0"</text>
+    <text x="400" y="160">STUDY</text>
+  </g>
+</svg>

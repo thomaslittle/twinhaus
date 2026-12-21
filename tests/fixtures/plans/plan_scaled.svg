@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11in" height="8.5in" viewBox="0 0 1056 816">
+  <g id="Rooms" fill="#eef">
+    <rect x="48" y="48" width="288" height="240"><title>Kitchen</title></rect>
+    <rect x="336" y="48" width="240" height="240" data-name="Dining"/>
+    <polygon id="room-great-room" points="48,288 576,288 576,480 336,480 336,624 48,624"/>
+  </g>
+  <g id="Walls" fill="none" stroke="#000" stroke-width="12">
+    <polyline points="48,48 576,48 576,480 336,480 336,624 48,624 48,48"/>
+    <line x1="336" y1="48" x2="336" y2="288"/>
+    <line x1="48" y1="288" x2="576" y2="288"/>
+  </g>
+  <g id="Windows" stroke="#00f" stroke-width="12"><line x1="120" y1="48" x2="216" y2="48"/></g>
+  <text x="700" y="780" font-size="14">SCALE 1/4" = 1'-0"</text>
+</svg>

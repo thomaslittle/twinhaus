@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.png binary
+*.ico binary
+*.ttf binary
+*.glb binary
+*.hdr binary
+*.blend binary
+*.pdf binary
+*.sh3d binary
+*.usdz binary
+*.dwg binary
+
+# Fixtures are byte-exact test inputs (some use CRLF on purpose).
+tests/fixtures/** -text
