@@ -28,7 +28,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 ureq = { version = "3", features = ["json"] }
-cpal = "0.16"
+cpal = "0.18"
 sherpa-onnx = { version = "2.0.1", default-features = false, features = ["shared"] }
 tungstenite = { version = "0.26", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
 rayon = "1"
